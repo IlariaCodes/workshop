@@ -1,0 +1,136 @@
+<!--i valori vengono passati tramite HomeResouce e visualizzati nella home page-->
+{#include layout}
+
+    {#title}Home - Workshop{/title}
+
+    <h1>Veicoli in officina</h1>
+
+    <p>Veicoli presenti: {visitCount}</p> <!-- dato preso da HomeResource -->
+
+    <!-- Controlla se sono presenti veicoli in officina -->
+    {#if visitCount > 0}
+
+        <div class="table-container">
+
+            <table class="visit-table">
+
+                <!-- Intestazione della tabella -->
+                <thead>
+                <tr>
+                    <th>Targa</th>
+                    <th>Veicolo</th>
+                    <th>Proprietario</th>
+                    <th>Motivo ingresso</th>
+                    <th>Stato</th>
+                    <th>Data ingresso</th>
+                    <th>Inizio lavorazione</th>
+                    <th>Fine lavorazione</th>
+                    <th>Data ritiro</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <!-- Genera una riga per ogni permanenza -->
+                {#for visit in visits}
+
+                    <tr>
+
+                        <td>{visit.vehicle.licensePlate}</td>
+
+                        <td>
+                            {visit.vehicle.brand}
+                            {visit.vehicle.model}
+                        </td>
+
+                        <td>
+                            <strong>
+                                {visit.owner.firstName}
+                                {visit.owner.lastName}
+                            </strong>
+                            <br>
+
+                            CF: {visit.owner.fiscalCode}
+                            <br>
+
+                            Tel: {visit.owner.phoneNumber}
+                            <br>
+
+                            {visit.owner.address}
+                        </td>
+
+                        <td>{workshop:reasonLabel(visit.reason)}</td> <!--formattazione del dato in WorkshopTemplateExtensions-->
+                        <td>
+                            <!-- Form per modificare lo stato della permanenza -->
+                            <form class="status-form"
+                                  data-visit-id="{visit.id}"
+                                  data-current-status="{visit.status}">
+
+                                <!-- Menu contenente soltanto gli stati consentiti -->
+                                <select name="status">
+
+                                    {#for availableStatus in availableStatuses.get(visit.id)}
+
+                                        <option value="{availableStatus}"
+                                                {#if availableStatus == visit.status}selected{/if}>
+
+                                            {workshop:statusLabel(availableStatus)}
+
+                                        </option>
+
+                                    {/for}
+
+                                </select>
+
+                                <!-- Pulsante per confermare la modifica -->
+                                <button type="submit">Salva</button>
+
+                                <!-- Spazio dedicato ai messaggi di errore -->
+                                <span class="status-message" role="status"></span>
+
+                            </form>
+                        </td>
+
+                        <td>{workshop:formatDate(visit.entryDate)}</td>
+
+                        <td>
+                            {#if visit.workStartDate}
+                                {workshop:formatDate(visit.workStartDate)}
+                            {#else}
+                                -
+                            {/if}
+                        </td>
+
+                        <td>
+                            {#if visit.workEndDate}
+                                {workshop:formatDate(visit.workEndDate)}
+                            {#else}
+                                -
+                            {/if}
+                        </td>
+
+                        <td>
+                            {#if visit.collectionDate}
+                                {workshop:formatDate(visit.collectionDate)}
+                            {#else}
+                                -
+                            {/if}
+                        </td>
+
+                    </tr>
+
+                {/for}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {#else}
+
+        <p>Non ci sono veicoli presenti in officina.</p>
+
+    {/if}
+    <script src="/js/home.js" defer></script>
+{/include}

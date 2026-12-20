@@ -16,6 +16,7 @@ import jakarta.persistence.LockModeType;
 import org.workshop.web.model.UpdateStatusDTO;
 
 import java.util.Optional;
+import java.util.Arrays;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -272,6 +273,24 @@ public class WorkshopVisitService {
 
             case COLLECTED -> false;
         };
+
+
+    }
+
+    // Restituisce gli stati selezionabili a partire dallo stato attuale
+    public List<VisitStatus> getAvailableStatuses(VisitStatus currentStatus) {
+
+        // Una permanenza conclusa non può più essere modificata
+        if (currentStatus == VisitStatus.COLLECTED) {
+            return List.of();
+        }
+
+        // Recupera tutti gli stati e mantiene soltanto lo stato attuale e quelli verso cui è consentita la transizione
+        return Arrays.stream(VisitStatus.values()) //restituisce un array con tutti gli stati che hanno superato i filtri
+                .filter(status ->
+                        status == currentStatus
+                                || isTransitionAllowed(currentStatus, status))
+                .toList();
     }
 
     // Aggiorna le date in base alla transizione di stato
@@ -310,6 +329,8 @@ public class WorkshopVisitService {
                 visit.setCollectionDate(now);
             }
         }
+
+
     }
 
 
