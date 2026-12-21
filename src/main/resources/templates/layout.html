@@ -28,6 +28,18 @@
             <button type="submit">Cerca</button>
 
         </form>
+
+        <!-- Ricerca dei veicoli presenti in una determinata data -->
+        <form action="/visits/by-date" method="GET">
+
+            <input type="date"
+                   name="date"
+                   aria-label="Data da ricercare"
+                   required>
+
+            <button type="submit">Cerca per data</button>
+
+        </form>
     </nav>
 </header>
 

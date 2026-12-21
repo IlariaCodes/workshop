@@ -1,0 +1,85 @@
+{#include layout}
+
+  {#title}Ricerca per data - Workshop{/title}
+
+  <h1>Veicoli presenti in data {selectedDate}</h1>
+
+  <!-- Controlla se si è verificato un errore -->
+  {#if errorMessage != null}
+
+    <p>{errorMessage}</p>
+
+  {#else}
+
+    <!-- Controlla se sono state trovate delle permanenze -->
+    {#if visits.size > 0}
+
+      <p>Permanenze trovate: {visits.size}</p>
+
+      <div class="table-container">
+
+        <table class="visit-table">
+
+          <thead>
+          <tr>
+            <th>Targa</th>
+            <th>Veicolo</th>
+            <th>Proprietario</th>
+            <th>Motivo ingresso</th>
+            <th>Data ingresso</th>
+            <th>Inizio lavorazione</th>
+            <th>Fine lavorazione</th>
+            <th>Data ritiro</th>
+          </tr>
+          </thead>
+
+          <tbody>
+
+          <!-- Genera una riga per ogni permanenza -->
+          {#for visit in visits}
+
+            <tr>
+              <td>
+                <a href="/visits/history?licensePlate={visit.vehicle.licensePlate}">
+                  {visit.vehicle.licensePlate}
+                </a>
+              </td>
+
+              <td>
+                {visit.vehicle.brand}
+                {visit.vehicle.model}
+              </td>
+
+              <td>
+                {visit.owner.firstName}
+                {visit.owner.lastName}
+              </td>
+
+              <td>{workshop:reasonLabel(visit.reason)}</td>
+              <td>{workshop:formatDate(visit.entryDate)}</td>
+              <td>{workshop:formatDate(visit.workStartDate)}</td>
+              <td>{workshop:formatDate(visit.workEndDate)}</td>
+              <td>{workshop:formatDate(visit.collectionDate)}</td>
+
+            </tr>
+
+          {/for}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    {#else}
+
+      <!-- Nessuna permanenza trovata nella data selezionata -->
+      <p>Nessun veicolo presente in officina nella data selezionata.</p>
+
+    {/if}
+
+  {/if}
+
+  <a href="/">Torna alla Home</a>
+
+{/include}
