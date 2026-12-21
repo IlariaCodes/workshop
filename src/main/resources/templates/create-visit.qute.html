@@ -1,0 +1,134 @@
+{#include layout}
+
+    {#title}Nuovo ingresso - Workshop{/title}
+
+    <h1>Nuovo ingresso in officina</h1>
+
+    <form id="create-visit-form">
+
+        <!-- DATI DEL VEICOLO -->
+        <fieldset>
+
+            <legend>Dati del veicolo</legend>
+
+            <label for="licensePlate">Targa</label>
+            <input type="text"
+                   id="licensePlate"
+                   name="licensePlate"
+                   placeholder="AB123CD"
+                   minlength="7"
+                   maxlength="7"
+                   required>
+
+            <!-- Ricerca di un veicolo già registrato -->
+            <button type="button" id="find-vehicle"> <!--button enon submit perchè deve fare ricerca, non inviare dati al db -->
+                Cerca veicolo
+            </button>
+
+            <!-- Messaggio relativo alla ricerca del veicolo -->
+            <p id="vehicle-search-message" role="status"></p>
+
+            <label for="brand">Marca</label>
+            <input type="text"
+                   id="brand"
+                   name="brand"
+                   maxlength="100"
+                   required>
+
+            <label for="model">Modello</label>
+            <input type="text"
+                   id="model"
+                   name="model"
+                   maxlength="100"
+                   required>
+
+        </fieldset>
+
+        <!-- DATI DEL PROPRIETARIO -->
+        <fieldset>
+
+            <legend>Dati del proprietario</legend>
+
+            <label for="fiscalCode">Codice fiscale</label>
+            <input type="text"
+                   id="fiscalCode"
+                   name="fiscalCode"
+                   minlength="16"
+                   maxlength="16"
+                   pattern="[A-Za-z0-9]+"
+                   required>
+
+            <!-- Ricerca di un proprietario già registrato -->
+            <button type="button" id="find-owner">
+                Cerca proprietario
+            </button>
+
+            <!-- Messaggio relativo alla ricerca del proprietario -->
+            <p id="owner-search-message" role="status"></p>
+
+            <label for="firstName">Nome</label>
+            <input type="text"
+                   id="firstName"
+                   name="firstName"
+                   maxlength="100"
+                   required>
+
+            <label for="lastName">Cognome</label>
+            <input type="text"
+                   id="lastName"
+                   name="lastName"
+                   maxlength="100"
+                   required>
+
+            <label for="phoneNumber">Telefono</label>
+            <input type="tel"
+                   id="phoneNumber"
+                   name="phoneNumber"
+                   maxlength="25"
+                   required>
+
+            <label for="address">Indirizzo</label>
+            <input type="text"
+                   id="address"
+                   name="address"
+                   maxlength="255"
+                   required>
+
+        </fieldset>
+
+        <!-- DATI DELLA PERMANENZA -->
+        <fieldset>
+
+            <legend>Dati dell'ingresso</legend>
+
+            <label for="reason">Motivo dell'ingresso</label>
+
+            <select id="reason" name="reason" required>
+
+                <option value="" selected disabled>
+                    Seleziona un motivo
+                </option>
+
+                {#for reason in reasons}
+
+                    <option value="{reason}">
+                        {workshop:reasonLabel(reason)} <!--reson proviene da CreateVisitResource-->
+                    </option>
+
+                {/for}
+
+            </select>
+
+        </fieldset>
+
+        <!-- Messaggio di errore -->
+        <p id="form-message" role="status"></p>
+
+        <!-- Pulsanti -->
+        <button type="submit">Registra ingresso</button>
+
+        <a href="/">Annulla</a>
+
+    </form>
+    <script src="/js/create-visit.js" defer></script>
+{/include}
