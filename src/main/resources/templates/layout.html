@@ -14,6 +14,20 @@
 <header>
     <nav>
         <a href="/">Home</a>
+        <!-- Ricerca dello storico attraverso la targa -->
+        <form action="/visits/history" method="GET">
+
+            <input type="search"
+                   name="licensePlate"
+                   placeholder="Cerca per targa"
+                   minlength="7"
+                   maxlength="7"
+                   aria-label="Targa del veicolo"
+                   required>
+
+            <button type="submit">Cerca</button>
+
+        </form>
     </nav>
 </header>
 

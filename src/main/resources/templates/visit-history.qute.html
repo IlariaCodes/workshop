@@ -1,0 +1,71 @@
+{#include layout}
+
+    {#title}Storico veicolo - Workshop{/title}
+
+    <h1>Storico veicolo {licensePlate}</h1>
+
+    <!-- Controlla se si è verificato un errore -->
+    {#if errorMessage != null}
+
+        <p>{errorMessage}</p>
+
+    {#else}
+
+        <!-- Controlla se sono state trovate delle permanenze -->
+        {#if history.size > 0}
+
+            <!-- Mostra i dati identificativi del veicolo -->
+            <h2>
+                {history.get(0).vehicle.brand}
+                {history.get(0).vehicle.model}
+            </h2>
+
+            <p>Permanenze trovate: {history.size}</p>
+
+            <div class="table-container">
+
+                <table class="visit-table">
+
+                    <thead>
+                    <tr>
+                        <th>Motivo ingresso</th>
+                        <th>Data ingresso</th>
+                        <th>Inizio lavorazione</th>
+                        <th>Fine lavorazione</th>
+                        <th>Data ritiro</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <!-- Genera una riga per ogni permanenza -->
+                    {#for visit in history}
+
+                        <tr>
+                            <td>{workshop:reasonLabel(visit.reason)}</td>
+                            <td>{workshop:formatDate(visit.entryDate)}</td>
+                            <td>{workshop:formatDate(visit.workStartDate)}</td>
+                            <td>{workshop:formatDate(visit.workEndDate)}</td>
+                            <td>{workshop:formatDate(visit.collectionDate)}</td>
+                        </tr>
+
+                    {/for}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {#else}
+
+            <!-- Nessuna permanenza associata alla targa -->
+            <p>Nessuna permanenza trovata per questa targa.</p>
+
+        {/if}
+
+    {/if}
+
+    <a href="/">Torna alla Home</a>
+
+{/include}
