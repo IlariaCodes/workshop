@@ -11,6 +11,8 @@ import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import org.workshop.service.WorkshopVisitService;
 import org.workshop.web.model.VisitHistoryDTO;
+import org.workshop.web.model.VehicleHistoryDTO;
+import org.workshop.web.model.OwnerDTO;
 
 import java.util.List;
 
@@ -37,18 +39,21 @@ public class VisitHistoryResource {
             @QueryParam("licensePlate") String licensePlate) {
 
         List<VisitHistoryDTO> history = List.of();
+        OwnerDTO latestOwner = null;
 
         String errorMessage = null;
 
         try {
 
-            // Recupera lo storico attraverso il Service
-            history = workshopVisitService
-                    .getHistoryByLicensePlate(licensePlate);
+            // Recupera lo storico e il proprietario dell'ultima permanenza
+            VehicleHistoryDTO result = workshopVisitService
+                    .getVehicleHistoryWithLatestOwner(licensePlate);
+
+            history = result.getVisits();
+            latestOwner = result.getLatestOwner();
 
         } catch (IllegalArgumentException e) {
 
-            // Recupera eventuali messaggi di validazione
             errorMessage = e.getMessage();
         }
 
@@ -56,6 +61,7 @@ public class VisitHistoryResource {
         return visitHistory
                 .data("licensePlate", licensePlate == null ? "" : licensePlate)
                 .data("history", history)
+                .data("latestOwner", latestOwner)
                 .data("errorMessage", errorMessage);
     }
 }

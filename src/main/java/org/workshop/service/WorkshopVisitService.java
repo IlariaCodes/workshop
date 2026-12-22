@@ -15,6 +15,8 @@ import org.workshop.persistence.enums.VisitStatus;
 import org.workshop.web.model.CreateVisitDTO;
 import jakarta.persistence.LockModeType;
 import org.workshop.web.model.UpdateStatusDTO;
+import org.workshop.web.model.VehicleHistoryDTO;
+import org.workshop.web.model.OwnerDTO;
 
 import java.util.Optional;
 import java.util.Arrays;
@@ -370,5 +372,34 @@ public class WorkshopVisitService {
                 visit.getWorkEndDate(),
                 visit.getCollectionDate()
         );
+    }
+
+    // Recupera lo storico insieme al proprietario dell'ultima permanenza
+    @Transactional
+    public VehicleHistoryDTO getVehicleHistoryWithLatestOwner(String licensePlate) {
+
+        // Valida e normalizza la targa
+        String normalized = vehicleService.normalizeLicensePlate(licensePlate);
+
+        // Recupera le permanenze ordinate dalla più recente
+        List<WorkshopVisit> visits =
+                workshopVisitRepository.findHistoryByLicensePlate(normalized);
+
+        // Se non ci sono permanenze, restituisce uno storico vuoto
+        if (visits.isEmpty()) {
+            return new VehicleHistoryDTO(List.of(), null);
+        }
+
+        // Recupera il proprietario della permanenza più recente
+        OwnerDTO latestOwner = ownerService.toDTO(
+                visits.get(0).getOwner()
+        );
+
+        // Converte tutte le permanenze nei rispettivi DTO
+        List<VisitHistoryDTO> history = visits.stream()
+                .map(this::toHistoryDTO)
+                .toList();
+
+        return new VehicleHistoryDTO(history, latestOwner);
     }
 }

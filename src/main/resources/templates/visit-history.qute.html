@@ -14,11 +14,38 @@
         <!-- Controlla se sono state trovate delle permanenze -->
         {#if history.size > 0}
 
-            <!-- Mostra i dati identificativi del veicolo -->
-            <h2>
-                {history.get(0).vehicle.brand}
-                {history.get(0).vehicle.model}
-            </h2>
+            <!-- Riepilogo dei dati del veicolo e del proprietario -->
+            <div class="history-details">
+
+                <!-- Dati del veicolo -->
+                <section class="history-card">
+
+                    <h2>Dati del veicolo</h2>
+
+                    <p><strong>Targa:</strong> {history.get(0).vehicle.licensePlate}</p>
+                    <p><strong>Marca:</strong> {history.get(0).vehicle.brand}</p>
+                    <p><strong>Modello:</strong> {history.get(0).vehicle.model}</p>
+
+                </section>
+
+                <!-- Dati del proprietario dell'ultima permanenza -->
+                <section class="history-card">
+
+                    <h2>Dati del proprietario</h2>
+
+                    {#if latestOwner != null}
+
+                        <p><strong>Nome:</strong> {latestOwner.firstName}</p>
+                        <p><strong>Cognome:</strong> {latestOwner.lastName}</p>
+                        <p><strong>Codice fiscale:</strong> {latestOwner.fiscalCode}</p>
+                        <p><strong>Telefono:</strong> {latestOwner.phoneNumber}</p>
+                        <p><strong>Indirizzo:</strong> {latestOwner.address}</p>
+
+                    {/if}
+
+                </section>
+
+            </div>
 
             <p>Permanenze trovate: {history.size}</p>
 
