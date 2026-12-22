@@ -5,6 +5,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/js/datepicker.js" defer></script>
 
     <title>{#insert title}Workshop{/insert}</title>
 
@@ -44,12 +45,73 @@
         <!-- Ricerca dei veicoli presenti in una determinata data -->
         <form action="/visits/by-date" method="GET" class="nav-search">
 
-            <input type="date"
-                   name="date"
-                   aria-label="Data da ricercare"
-                   required>
+            <div class="calendar-field">
 
-            <button type="submit">Cerca per data</button>
+                <!-- Campo per l'inserimento manuale della data -->
+                <input type="date"
+                       id="search-date"
+                       name="date"
+                       aria-label="Data da ricercare"
+                       required>
+
+                <!-- Pulsante per aprire il calendario personalizzato -->
+                <button type="button"
+                        id="calendar-toggle"
+                        class="btn calendar-toggle"
+                        aria-label="Apri calendario"
+                        aria-controls="calendar-popup"
+                        aria-expanded="false"
+                        disabled>
+
+                    <span class="calendar-icon" aria-hidden="true"></span>
+
+                </button>
+
+                <!-- Calendario comparsa -->
+                <div id="calendar-popup"
+                     class="calendar-popup"
+                     role="group"
+                     aria-label="Calendario"
+                     hidden>
+
+                    <!-- Intestazione con navigazione tra i mesi -->
+                    <div class="calendar-header">
+
+                        <button type="button"
+                                id="previous-month"
+                                aria-label="Mese precedente">
+                            &#10094;
+                        </button>
+
+                        <span id="calendar-month" aria-live="polite"></span>
+
+                        <button type="button"
+                                id="next-month"
+                                aria-label="Mese successivo">
+                            &#10095;
+                        </button>
+
+                    </div>
+
+                    <!-- Giorni della settimana -->
+                    <div class="calendar-weekdays">
+                        <span>Lun</span>
+                        <span>Mar</span>
+                        <span>Mer</span>
+                        <span>Gio</span>
+                        <span>Ven</span>
+                        <span>Sab</span>
+                        <span>Dom</span>
+                    </div>
+
+                    <!-- Giorni del mese generati attraverso JavaScript -->
+                    <div id="calendar-days" class="calendar-days"></div>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">Cerca per data</button>
 
         </form>
 
