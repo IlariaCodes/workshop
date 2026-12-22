@@ -159,5 +159,38 @@
         <p>Non ci sono veicoli presenti in officina.</p>
 
     {/if}
+    <!-- Popup di conferma del ritiro -->
+    <dialog id="collection-dialog"
+            class="confirmation-dialog"
+            aria-labelledby="collection-title">
+
+        <h2 id="collection-title">Conferma ritiro</h2>
+
+        <p>Confermi il ritiro del veicolo?</p>
+
+        <p class="confirmation-description">
+            Il veicolo sarà rimosso dall'elenco dei veicoli
+            presenti in officina.
+        </p>
+
+        <!-- Pulsanti di conferma e annullamento -->
+        <form method="dialog" class="confirmation-actions">
+
+            <button type="submit"
+                    value="cancel"
+                    class="btn"
+                    autofocus>
+                Annulla
+            </button>
+
+            <button type="submit"
+                    value="confirm"
+                    class="btn">
+                Conferma ritiro
+            </button>
+
+        </form>
+
+    </dialog>
     <script src="/js/home.js" defer></script>
 {/include}

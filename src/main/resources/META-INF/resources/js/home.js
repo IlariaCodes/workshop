@@ -1,4 +1,25 @@
+// Recupera il popup di conferma
+const collectionDialog = document.getElementById("collection-dialog");
 
+// Mostra il popup e attende la scelta dell'utente
+function confirmCollection() {
+
+    return new Promise(resolve => {
+
+        // Imposta l'annullamento come scelta predefinita
+        collectionDialog.returnValue = "cancel";
+
+        // Recupera la scelta effettuata alla chiusura
+        collectionDialog.addEventListener("close", () => {
+
+            resolve(collectionDialog.returnValue === "confirm");
+
+        }, { once: true });
+
+        // Apre il popup modale
+        collectionDialog.showModal();
+    });
+}
 
 // Recupera tutti i menu di modifica dello stato
 const statusDropdowns = document.querySelectorAll(".status-dropdown");
@@ -48,9 +69,7 @@ statusDropdowns.forEach(dropdown => {
             // Richiede conferma per il ritiro del veicolo
             if (newStatus === "COLLECTED") {
 
-                const confirmed = window.confirm(
-                    "Confermi il ritiro del veicolo?"
-                );
+                const confirmed = await confirmCollection();
 
                 if (!confirmed) {
                     trigger.focus();
