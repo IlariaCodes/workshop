@@ -1,88 +1,143 @@
-// Recupera tutti i form utilizzati per modificare lo stato
-const statusForms = document.querySelectorAll(".status-form");
 
-// Associa un evento a ogni form
-statusForms.forEach(form => {
 
-    form.addEventListener("submit", async event => {
+// Recupera tutti i menu di modifica dello stato
+const statusDropdowns = document.querySelectorAll(".status-dropdown");
 
-        // Impedisce il comportamento predefinito del form
-        event.preventDefault();
+// Gestisce ogni menu separatamente
+statusDropdowns.forEach(dropdown => {
 
-        // Recupera le informazioni della permanenza
-        const visitId = form.dataset.visitId;
-        const currentStatus = form.dataset.currentStatus;
+    const visitId = dropdown.dataset.visitId;
 
-        // Recupera gli elementi HTML del form
-        const select = form.querySelector("select");
-        const button = form.querySelector("button");
-        const message = form.querySelector(".status-message");
+    const trigger = dropdown.querySelector("summary");
+    const options = dropdown.querySelectorAll(".status-option");
 
-        // Recupera il nuovo stato selezionato dall'utente
-        const newStatus = select.value;
+    const message = dropdown
+        .closest(".status-control")
+        .querySelector(".status-message");
 
-        // Pulisce eventuali messaggi precedenti
-        message.textContent = "";
+    // Indica se è già in corso un aggiornamento
+    let saving = false;
 
-        // Richiede conferma prima di registrare il ritiro
-        if (newStatus === "COLLECTED") {
+    // Impedisce di riaprire il menu durante il salvataggio
+    trigger.addEventListener("click", event => {
 
-            const confirmed = window.confirm(
-                "Confermi il ritiro del veicolo?"
-            );
+        if (saving) {
+            event.preventDefault();
+        }
+    });
 
-            if (!confirmed) {
-                select.value = currentStatus;
+    // Gestisce la selezione di un nuovo stato
+    options.forEach(option => {
+
+        option.addEventListener("click", async () => {
+
+            if (saving) {
                 return;
             }
-        }
 
-        // Disabilita i controlli durante la richiesta
-        button.disabled = true;
-        select.disabled = true;
+            // Recupera il nuovo stato selezionato
+            const newStatus = option.dataset.status;
 
-        try {
+            // Chiude il menu
+            dropdown.open = false;
 
-            // Invia la richiesta PATCH al backend
-            const response = await fetch(
-                `/api/visits/${visitId}/status`,
-                {
-                    method: "PATCH",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        status: newStatus
-                    })
-                }
-            );
+            // Pulisce eventuali messaggi precedenti
+            message.textContent = "";
 
-            // Controlla se il backend ha restituito un errore
-            if (!response.ok) {
+            // Richiede conferma per il ritiro del veicolo
+            // Richiede conferma per il ritiro del veicolo
+            if (newStatus === "COLLECTED") {
 
-                const error = await response.json().catch(() => null);
-
-                throw new Error(
-                    error?.message || "Errore durante l'aggiornamento dello stato."
+                const confirmed = window.confirm(
+                    "Confermi il ritiro del veicolo?"
                 );
+
+                if (!confirmed) {
+                    trigger.focus();
+                    return;
+                }
             }
 
-            // Ricarica la pagina per visualizzare i dati aggiornati
-            window.location.reload();
+            // Impedisce aggiornamenti multipli
+            saving = true;
 
-        } catch (error) {
+            trigger.setAttribute("aria-disabled", "true");
 
-            // Mostra il messaggio di errore
-            message.textContent = error.message;
+            options.forEach(button => {
+                button.disabled = true;
+            });
 
-            // Ripristina lo stato precedente nel menu
-            select.value = currentStatus;
+            message.textContent = "Salvataggio in corso...";
 
-        } finally {
+            try {
 
-            // Riabilita i controlli al termine della richiesta
-            button.disabled = false;
-            select.disabled = false;
+                // Aggiorna automaticamente lo stato attraverso l'API
+                const response = await fetch(
+                    `/api/visits/${visitId}/status`,
+                    {
+                        method: "PATCH",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            status: newStatus
+                        })
+                    }
+                );
+
+                // Gestisce eventuali errori restituiti dal backend
+                if (!response.ok) {
+
+                    const error = await response.json().catch(() => null);
+
+                    throw new Error(
+                        error?.message ||
+                        "Errore durante l'aggiornamento dello stato."
+                    );
+                }
+
+                // Mostra lo stato e le date aggiornati
+                window.location.reload();
+
+            } catch (error) {
+
+                // In caso di errore mantiene lo stato precedente
+                message.textContent = error.message;
+
+                saving = false;
+
+                trigger.removeAttribute("aria-disabled");
+
+                options.forEach(button => {
+                    button.disabled = false;
+                });
+            }
+        });
+    });
+
+    // Chiude gli altri menu quando ne viene aperto uno
+    dropdown.addEventListener("toggle", () => {
+
+        if (dropdown.open) {
+
+            statusDropdowns.forEach(otherDropdown => {
+
+                if (otherDropdown !== dropdown) {
+                    otherDropdown.open = false;
+                }
+            });
+        }
+    });
+});
+
+
+// Chiude i menu cliccando all'esterno
+document.addEventListener("click", event => {
+
+    statusDropdowns.forEach(dropdown => {
+
+        if (!dropdown.contains(event.target)) {
+            dropdown.open = false;
         }
     });
 });

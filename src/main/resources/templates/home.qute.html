@@ -70,35 +70,52 @@
                         </td>
 
                         <td>{workshop:reasonLabel(visit.reason)}</td> <!--formattazione del dato in WorkshopTemplateExtensions-->
-                        <td>
                             <!-- Form per modificare lo stato della permanenza -->
-                            <form class="status-form"
-                                  data-visit-id="{visit.id}"
-                                  data-current-status="{visit.status}">
+                        <td>
 
-                                <!-- Menu contenente soltanto gli stati consentiti -->
-                                <select name="status">
+                            <div class="status-control">
 
-                                    {#for availableStatus in availableStatuses.get(visit.id)}
+                                <!-- Menu per la modifica dello stato -->
+                                <details class="status-dropdown"
+                                         data-visit-id="{visit.id}">
 
-                                        <option value="{availableStatus}"
-                                                {#if availableStatus == visit.status}selected{/if}>
+                                    <!-- Mostra sempre lo stato attuale del veicolo -->
+                                    <summary class="btn status-trigger">
 
-                                            {workshop:statusLabel(availableStatus)}
+                                        <span>{workshop:statusLabel(visit.status)}</span>
 
-                                        </option>
+                                        <span class="dropdown-arrow" aria-hidden="true"></span>
 
-                                    {/for}
+                                    </summary>
 
-                                </select>
+                                    <!-- Mostra gli stati verso cui è consentita la transizione -->
+                                    <div class="status-options">
 
-                                <!-- Pulsante per confermare la modifica -->
-                                <button type="submit">Salva</button>
+                                        {#for availableStatus in availableStatuses.get(visit.id)}
 
-                                <!-- Spazio dedicato ai messaggi di errore -->
+                                            {#if availableStatus != visit.status}
+
+                                                <button type="button"
+                                                        class="status-option"
+                                                        data-status="{availableStatus}">
+
+                                                    {workshop:statusLabel(availableStatus)}
+
+                                                </button>
+
+                                            {/if}
+
+                                        {/for}
+
+                                    </div>
+
+                                </details>
+
+                                <!-- Messaggio relativo all'aggiornamento dello stato -->
                                 <span class="status-message" role="status"></span>
 
-                            </form>
+                            </div>
+
                         </td>
 
                         <td>{workshop:formatDate(visit.entryDate)}</td>
