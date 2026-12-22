@@ -46,8 +46,13 @@
                 {#for visit in visits}
 
                     <tr>
-
-                        <td>{visit.vehicle.licensePlate}</td>
+                        <!-- Collegamento allo storico del veicolo -->
+                        <td>
+                            <a href="/visits/history?licensePlate={visit.vehicle.licensePlate}"
+                               class="btn">
+                                {visit.vehicle.licensePlate}
+                            </a>
+                        </td>
 
                         <td>
                             {visit.vehicle.brand}
