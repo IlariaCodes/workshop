@@ -2,35 +2,47 @@
 <html lang="it">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{#insert title}Workshop{/insert}</title>
+
+    <!-- Foglio di stile comune -->
+    <link rel="stylesheet" href="/css/style.css">
+
 </head>
 
 <body>
 
 <!-- Navbar comune alle pagine dell'applicazione -->
-<header>
-    <nav>
-        <a href="/">Home</a>
+<header class="header">
+
+    <nav class="navbar">
+
+        <!-- Logo e collegamento alla Home -->
+        <a href="/" class="brand" aria-label="Workshop - Home">
+            <img src="/images/logo.png" alt="" class="logo">
+            <span>WORKSHOP</span>
+        </a>
+
         <!-- Ricerca dello storico attraverso la targa -->
-        <form action="/visits/history" method="GET">
+        <form action="/visits/history" method="GET" class="nav-search">
 
             <input type="search"
                    name="licensePlate"
                    placeholder="Cerca per targa"
+                   aria-label="Targa del veicolo"
                    minlength="7"
                    maxlength="7"
-                   aria-label="Targa del veicolo"
                    required>
 
-            <button type="submit">Cerca</button>
+            <button type="submit" class="btn">Cerca</button>
 
         </form>
 
         <!-- Ricerca dei veicoli presenti in una determinata data -->
-        <form action="/visits/by-date" method="GET">
+        <form action="/visits/by-date" method="GET" class="nav-search">
 
             <input type="date"
                    name="date"
@@ -40,7 +52,9 @@
             <button type="submit">Cerca per data</button>
 
         </form>
+
     </nav>
+
 </header>
 
 <!-- Contenuto specifico di ogni pagina -->
@@ -49,4 +63,5 @@
 </main>
 
 </body>
+
 </html>

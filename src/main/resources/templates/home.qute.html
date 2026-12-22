@@ -2,11 +2,20 @@
 {#include layout}
 
     {#title}Home - Workshop{/title}
-    <a href="/visits/new">Nuovo ingresso</a>
+    <!-- Intestazione della pagina -->
+    <div class="page-header">
 
-    <h1>Veicoli in officina</h1>
+        <div>
+            <h1>Veicoli in officina</h1>
+            <p>Veicoli presenti: {visitCount}</p>
+        </div>
 
-    <p>Veicoli presenti: {visitCount}</p> <!-- dato preso da HomeResource -->
+        <!-- Azioni disponibili nella Home -->
+        <div class="page-actions">
+            <a href="/visits/new" class="btn">Nuovo ingresso</a>
+        </div>
+
+    </div>
 
     <!-- Controlla se sono presenti veicoli in officina -->
     {#if visitCount > 0}
