@@ -1,91 +1,235 @@
-# workshop
+# Workshop – Gestionale officina
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+Applicazione full stack per la gestione dei veicoli presenti in un'officina,
+realizzata nell'ambito del corso Full Stack Developer.
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+## Funzionalità
 
-## Running the application in dev mode
+L'applicazione consente di:
 
-You can run your application in dev mode that enables live coding using:
+- Visualizzare i veicoli attualmente presenti in officina.
+- Registrare nuovi ingressi.
+- Recuperare automaticamente i dati dei veicoli e dei proprietari
+  già registrati.
+- Modificare lo stato di lavorazione direttamente dalla Home.
+- Aggiornare automaticamente le date associate agli stati.
+- Consultare lo storico di un veicolo tramite targa.
+- Visualizzare i dati del proprietario associato all'ultima permanenza.
+- Ricercare i veicoli presenti in officina in una determinata data.
+- Esportare in formato Excel i veicoli attualmente presenti.
 
-```shell script
-./mvnw quarkus:dev
+## Stack tecnologico
+
+| Tecnologia | Utilizzo |
+|---|---|
+| Java | Linguaggio di programmazione |
+| Quarkus | Framework backend |
+| Hibernate ORM con Panache | Accesso e gestione della persistenza |
+| PostgreSQL | Database relazionale |
+| DataGrip | Gestione del database |
+| REST e JSON | Comunicazione tra client e backend |
+| Qute | Generazione delle pagine HTML |
+| HTML, CSS e JavaScript | Sviluppo del frontend |
+| Apache POI | Generazione dei documenti Excel |
+| Maven Wrapper | Gestione delle dipendenze e della compilazione |
+| Git e GitHub | Versionamento del codice |
+
+Il progetto è configurato con Java 21 come versione di compilazione
+ed è stato sviluppato utilizzando JDK 25.
+
+## Architettura del progetto
+
+Il progetto è organizzato separando le responsabilità dei diversi componenti.
+
+```text
+org.workshop
+├── persistence
+│   ├── entity
+│   ├── enums
+│   └── repository
+├── service
+│   └── model
+└── web
+    ├── page
+    ├── resource
+    └── template
 ```
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+### Persistence
 
-## Packaging and running the application
+Contiene le entità JPA, gli enum e i repository.
+Si occupa della rappresentazione dei dati e dell'accesso al database.
 
-The application can be packaged using:
+### Service
 
-```shell script
-./mvnw package
+Contiene la logica applicativa, la validazione dei dati, la gestione
+degli stati, la conversione delle entità in DTO e la generazione
+del documento Excel.
+
+### Service model
+
+Contiene i Data Transfer Object (DTO), utilizzati per rappresentare
+i dati in ingresso e in uscita senza esporre direttamente le entità JPA.
+
+### Web
+
+Contiene le Resource REST, le Resource dedicate alla generazione
+delle pagine Qute e le funzioni di supporto ai template.
+
+La logica applicativa viene delegata ai Service.
+
+## Database
+
+Il database PostgreSQL è costituito da tre tabelle principali.
+
+| Tabella | Descrizione |
+|---|---|
+| `owner` | Dati dei proprietari |
+| `vehicle` | Dati identificativi dei veicoli |
+| `workshop_visit` | Permanenze dei veicoli in officina |
+
+Ogni permanenza è associata a un veicolo e al relativo proprietario.
+
+Un veicolo può avere più permanenze nel tempo, ma non può avere
+contemporaneamente più di una permanenza aperta.
+
+Il database utilizza chiavi primarie, chiavi esterne, vincoli CHECK,
+vincoli di unicità e un indice univoco parziale per garantire
+l'integrità dei dati.
+
+## Gestione degli stati
+
+Gli stati di lavorazione sono:
+
+| Stato | Descrizione |
+|---|---|
+| ARRIVED | Arrivato |
+| ACCEPTED | Accettato |
+| IN_PROGRESS | In lavorazione |
+| READY | Pronto |
+| COLLECTED | Ritirato |
+
+Il ciclo di lavorazione segue questo ordine:
+
+```text
+ARRIVED → ACCEPTED → IN_PROGRESS → READY → COLLECTED
 ```
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+È possibile avanzare o tornare allo stato precedente senza saltare
+gli stati intermedi.
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+Lo stato COLLECTED conclude la permanenza e non è reversibile.
 
-If you want to build an _über-jar_, execute the following command:
+Le date di ingresso, inizio lavorazione, fine lavorazione e ritiro
+sono gestite automaticamente dal backend.
 
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
+Le date vengono memorizzate utilizzando TIMESTAMPTZ e visualizzate
+nel fuso orario Europe/Rome.
+
+## Interfaccia grafica
+
+Il frontend è realizzato attraverso Qute, HTML, CSS personalizzato
+e JavaScript nativo.
+
+L'interfaccia comprende:
+
+- Tema scuro con palette cromatica personalizzata.
+- Logo cliccabile per tornare alla Home.
+- Menu a tendina per il salvataggio automatico degli stati.
+- Calendario personalizzato senza librerie esterne.
+- Popup di conferma del ritiro.
+- Form di registrazione con recupero automatico dei dati esistenti.
+- Collegamenti diretti allo storico attraverso la targa del veicolo.
+
+## API REST
+
+| Metodo | Endpoint | Descrizione |
+|---|---|---|
+| GET | `/api/owners/{fiscalCode}` | Ricerca proprietario |
+| GET | `/api/vehicles/{licensePlate}` | Ricerca veicolo |
+| GET | `/api/visits/current` | Permanenze attualmente aperte |
+| GET | `/api/visits/history?licensePlate=AB123CD` | Storico del veicolo |
+| GET | `/api/visits?date=YYYY-MM-DD` | Ricerca per data |
+| POST | `/api/visits` | Registrazione di un ingresso |
+| PATCH | `/api/visits/{id}/status` | Modifica dello stato |
+| GET | `/api/visits/export` | Download del documento Excel |
+
+Il backend gestisce la validazione dei dati ricevuti, le regole
+applicative e la restituzione dei codici HTTP appropriati.
+
+## Esportazione Excel
+
+L'esportazione viene realizzata attraverso Apache POI.
+
+Il documento contiene i veicoli attualmente presenti in officina,
+i dati dei proprietari, gli stati, i motivi di ingresso e le date
+relative alle permanenze.
+
+Il file viene generato dinamicamente al momento della richiesta.
+
+## Configurazione e avvio
+
+### Prerequisiti
+
+- JDK compatibile con Java 21.
+- PostgreSQL in esecuzione.
+- Git.
+
+Il progetto include Maven Wrapper, pertanto non è necessario
+installare Maven separatamente.
+
+### Configurazione del database
+
+1. Creare un database PostgreSQL chiamato `workshop`.
+2. Collegarsi al database attraverso DataGrip o un altro client PostgreSQL.
+3. Eseguire la sezione relativa alla creazione dello schema contenuta
+   nel file `database/workshop.sql`.
+
+Il file SQL contiene anche query di consultazione e test manuali.
+Queste ultime non devono essere eseguite durante la sola
+inizializzazione del database.
+
+### Configurazione delle credenziali
+
+Creare un file `.env` nella cartella principale del progetto,
+utilizzando `.env.example` come riferimento.
+
+```dotenv
+DB_URL=jdbc:postgresql://localhost:5432/workshop
+DB_USERNAME=postgres
+DB_PASSWORD=INSERISCI_LA_TUA_PASSWORD
 ```
 
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
+Inserire le credenziali della propria installazione PostgreSQL.
 
-## Creating a native executable
+Il file `.env` è escluso dal repository per evitare la pubblicazione
+di credenziali personali.
 
-You can create a native executable using:
+### Avvio dell'applicazione su Windows
 
-```shell script
-./mvnw package -Dnative
+Dalla cartella principale del progetto, eseguire:
+
+```powershell
+.\mvnw.cmd quarkus:dev
 ```
 
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
+L'applicazione è disponibile all'indirizzo:
 
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
+http://localhost:8080
+
+Se la porta 8080 è già occupata, è possibile configurare una porta
+alternativa aggiungendo al file `.env`:
+
+```dotenv
+QUARKUS_HTTP_PORT=8081
 ```
 
-You can then execute your native executable with: `./target/workshop-1.0-SNAPSHOT-runner`
+## Finalità didattiche
 
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
+Il progetto è stato sviluppato a scopo esclusivamente didattico,
+con particolare attenzione alla separazione delle responsabilità,
+alla gestione della persistenza, alla comunicazione tramite API REST
+e al versionamento incrementale del codice.
 
-## Related Guides
-
-- REST ([guide](https://quarkus.io/guides/rest)): Build RESTful web services and APIs using Jakarta REST (formerly
-  JAX-RS)
-- Hibernate ORM ([guide](https://quarkus.io/guides/hibernate-orm)): Object-relational mapping with JPA/Hibernate for
-  relational database access
-- REST Qute ([guide](https://quarkus.io/guides/qute-reference#rest_integration)): Qute integration for Quarkus REST.
-  This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it.
-- REST Jackson ([guide](https://quarkus.io/guides/rest#json-serialisation)): Jackson serialization support for Quarkus
-  REST. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplified JPA/Hibernate data
-  access layer with active record and repository patterns
-- Agroal - DB connection pool ([guide](https://quarkus.io/guides/datasource)): JDBC Datasources and connection pooling
-- JDBC Driver - PostgreSQL ([guide](https://quarkus.io/guides/datasource)): Connect to the PostgreSQL database via JDBC
-
-## Provided Code
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
-
-### REST
-
-Easily start your REST Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
-
-### REST Qute
-
-Create your web page using Quarkus REST and Qute
-
-[Related guide section...](https://quarkus.io/guides/qute#type-safe-templates)
+L'applicazione non prevede autenticazione e non è destinata
+all'utilizzo in produzione con dati personali reali.
