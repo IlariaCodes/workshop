@@ -1,4 +1,4 @@
-package org.workshop.web.model;
+package org.workshop.service.model;
 
 import java.util.List;
 

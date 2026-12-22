@@ -1,6 +1,6 @@
 //DTO  per visualizzare le permanenze ancora aperte in officina.
 
-package org.workshop.web.model;
+package org.workshop.service.model;
 
 import org.workshop.persistence.enums.VisitReason;
 import org.workshop.persistence.enums.VisitStatus;

@@ -1,5 +1,5 @@
 // DTO che rappresenta la richiesta completa di registrazione di un nuovo ingresso in officina.
-package org.workshop.web.model;
+package org.workshop.service.model;
 
 import org.workshop.persistence.enums.VisitReason;
 

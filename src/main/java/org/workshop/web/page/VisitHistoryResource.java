@@ -10,9 +10,9 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import org.workshop.service.WorkshopVisitService;
-import org.workshop.web.model.VisitHistoryDTO;
-import org.workshop.web.model.VehicleHistoryDTO;
-import org.workshop.web.model.OwnerDTO;
+import org.workshop.service.model.VisitHistoryDTO;
+import org.workshop.service.model.VehicleHistoryDTO;
+import org.workshop.service.model.OwnerDTO;
 
 import java.util.List;
 

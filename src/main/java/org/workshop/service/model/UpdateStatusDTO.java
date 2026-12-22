@@ -1,5 +1,5 @@
 // DTO per quando l'utente vorrà modificare lo stato di una permanenza in officina.
-package org.workshop.web.model;
+package org.workshop.service.model;
 
 import org.workshop.persistence.enums.VisitStatus;
 

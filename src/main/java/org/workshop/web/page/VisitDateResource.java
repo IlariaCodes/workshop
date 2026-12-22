@@ -10,7 +10,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import org.workshop.service.WorkshopVisitService;
-import org.workshop.web.model.WorkshopVisitDTO;
+import org.workshop.service.model.WorkshopVisitDTO;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;

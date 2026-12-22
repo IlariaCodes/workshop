@@ -8,7 +8,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.jboss.logging.Logger;
 import org.workshop.service.ExcelExportService;
-import org.workshop.web.model.ErrorDTO;
+import org.workshop.service.model.ErrorDTO;
 
 import java.io.IOException;
 import java.time.LocalDate;

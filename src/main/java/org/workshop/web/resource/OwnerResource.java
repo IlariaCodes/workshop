@@ -8,8 +8,8 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.workshop.service.OwnerService;
-import org.workshop.web.model.ErrorDTO;
-import org.workshop.web.model.OwnerDTO;
+import org.workshop.service.model.ErrorDTO;
+import org.workshop.service.model.OwnerDTO;
 
 import java.util.Optional;
 

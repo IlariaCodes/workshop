@@ -5,8 +5,8 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import org.workshop.persistence.entity.Owner;
 import org.workshop.persistence.repository.OwnerRepository;
-import org.workshop.web.model.OwnerDTO;
-import org.workshop.web.model.OwnerRequestDTO;
+import org.workshop.service.model.OwnerDTO;
+import org.workshop.service.model.OwnerRequestDTO;
 
 import java.util.Locale;
 import java.util.Optional;

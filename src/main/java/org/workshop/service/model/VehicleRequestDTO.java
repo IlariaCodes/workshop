@@ -1,17 +1,20 @@
-package org.workshop.web.model;
+//DTO che serve per inviare i dati del veicolo durante la registrazione di un nuovo ingresso
+package org.workshop.service.model;
 
-public class VehicleDTO {
+public class VehicleRequestDTO {
 
     private String licensePlate;
     private String brand;
     private String model;
 
     // Costruttore vuoto
-    public VehicleDTO() {
+    public VehicleRequestDTO() {
     }
 
     // Costruttore completo
-    public VehicleDTO(String licensePlate, String brand, String model) {
+    public VehicleRequestDTO(String licensePlate,
+                             String brand,
+                             String model) {
         this.licensePlate = licensePlate;
         this.brand = brand;
         this.model = model;

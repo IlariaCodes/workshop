@@ -6,8 +6,8 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import org.workshop.persistence.entity.Vehicle;
 import org.workshop.persistence.repository.VehicleRepository;
-import org.workshop.web.model.VehicleDTO;
-import org.workshop.web.model.VehicleRequestDTO;
+import org.workshop.service.model.VehicleDTO;
+import org.workshop.service.model.VehicleRequestDTO;
 
 import java.util.Locale;
 import java.util.Optional;

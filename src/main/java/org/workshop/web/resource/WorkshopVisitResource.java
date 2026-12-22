@@ -11,19 +11,19 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.workshop.service.WorkshopVisitService;
-import org.workshop.web.model.WorkshopVisitDTO;
+import org.workshop.service.model.WorkshopVisitDTO;
 import jakarta.ws.rs.QueryParam;
-import org.workshop.web.model.ErrorDTO;
-import org.workshop.web.model.VisitHistoryDTO;
+import org.workshop.service.model.ErrorDTO;
+import org.workshop.service.model.VisitHistoryDTO;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Consumes;
-import org.workshop.web.model.CreateVisitDTO;
+import org.workshop.service.model.CreateVisitDTO;
 import org.hibernate.exception.ConstraintViolationException;
 import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.PathParam;
-import org.workshop.web.model.UpdateStatusDTO;
+import org.workshop.service.model.UpdateStatusDTO;
 
 import java.util.Optional;
 

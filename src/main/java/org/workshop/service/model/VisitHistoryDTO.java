@@ -1,5 +1,5 @@
 //DTO per la ricerca dello storico per targa.
-package org.workshop.web.model;
+package org.workshop.service.model;
 
 import org.workshop.persistence.enums.VisitReason;
 

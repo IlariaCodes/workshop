@@ -1,7 +1,6 @@
-//DTO per ricevere i dati inseriti riguardanti l'utente
-package org.workshop.web.model;
+package org.workshop.service.model;
 
-public class OwnerRequestDTO {
+public class OwnerDTO {
 
     private String firstName;
     private String lastName;
@@ -10,13 +9,13 @@ public class OwnerRequestDTO {
     private String address;
 
     // Costruttore vuoto
-    public OwnerRequestDTO() {
+    public OwnerDTO() {
     }
 
     // Costruttore completo
-    public OwnerRequestDTO(String firstName, String lastName,
-                           String fiscalCode, String phoneNumber,
-                           String address) {
+    public OwnerDTO(String firstName, String lastName,
+                    String fiscalCode, String phoneNumber,
+                    String address) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.fiscalCode = fiscalCode;

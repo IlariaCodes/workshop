@@ -1,4 +1,4 @@
-package org.workshop.web.model;
+package org.workshop.service.model;
 
 // DTO utilizzato per restituire i messaggi di errore al client
 public class ErrorDTO {

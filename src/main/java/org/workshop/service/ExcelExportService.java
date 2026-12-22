@@ -13,7 +13,7 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import org.workshop.web.model.WorkshopVisitDTO;
+import org.workshop.service.model.WorkshopVisitDTO;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
