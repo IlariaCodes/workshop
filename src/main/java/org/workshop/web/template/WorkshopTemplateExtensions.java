@@ -27,30 +27,13 @@ public class WorkshopTemplateExtensions {
         return DATE_FORMATTER.format(date);
     }
 
-    // Converte lo stato in una descrizione italiana
     public static String statusLabel(VisitStatus status) {
-
-        return switch (status) {
-            case ARRIVED -> "Arrivato";
-            case ACCEPTED -> "Accettato";
-            case IN_PROGRESS -> "In lavorazione";
-            case READY -> "Pronto";
-            case COLLECTED -> "Ritirato";
-        };
+        return status.getLabel();
     }
 
-    // Converte il motivo dell'ingresso in una descrizione italiana
     public static String reasonLabel(VisitReason reason) {
-
-        return switch (reason) {
-            case SERVICE -> "Tagliando";
-            case MAINTENANCE -> "Manutenzione";
-            case REPAIR -> "Riparazione";
-            case TYRES -> "Pneumatici";
-            case DIAGNOSTICS -> "Diagnostica";
-            case BODYWORK -> "Carrozzeria";
-            case INSPECTION -> "Controllo";
-            case OTHER -> "Altro";
-        };
+        return reason.getLabel();
     }
+
+
 }
