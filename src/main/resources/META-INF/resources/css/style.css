@@ -318,17 +318,30 @@ button:disabled {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 8px;
+    width: 185px;
     min-width: 0;
 }
 
+/* Lascia spazio per l'icona all'interno del campo data */
+#search-date {
+    width: 100%;
+    padding-right: 44px;
+}
 
-/* Pulsante di apertura del calendario */
+
+
+/* Posiziona il pulsante all'interno del campo data */
 .calendar-toggle {
-    width: 42px;
-    height: 42px;
-    padding: 10px;
-    flex-shrink: 0;
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+
+    width: 31px;
+    height: 31px;
+    padding: 6px;
+
+    border-radius: 4px;
 }
 
 
