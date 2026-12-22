@@ -1,5 +1,6 @@
 // Il service si occupa della logica applicativa, della validazione dei dati e della conversione delle entity in DTO
 //Permanenze aperte, storico, ricerca per data, nuovo ingresso e cambio stato
+//lavora con i dati dell'officina
 package org.workshop.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
